@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% block title %}Create{% endblock title %}
+{% block content %}
+{% load static %}
+<style>
+    .text {
+        width: 1300px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        position: absolute;
+        bottom: 150px;
+        color: rgb(44, 42, 42);
+    }
+    .category-section {
+        margin-bottom: 50px;
+        padding: 20px;
+        background-color: #fdfdfd;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .category-title {
+        font-size: 28px;
+        color: #333;
+        border-bottom: 2px solid #ccc;
+        margin-bottom: 20px;
+        padding-bottom: 5px;
+    }
+    .dish-list {
+        list-style: none;
+        padding: 0;
+    }
+    .dish-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+    }
+    .dish-image {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+    .dish-info {
+        flex: 1;
+    }
+    .dish-name {
+        font-size: 20px;
+        color: #007BFF;
+        text-decoration: none;
+    }
+    .dish-name:hover {
+        text-decoration: underline;
+    }
+    .dish-price {
+        font-weight: bold;
+        margin-top: 5px;
+        color: #444;
+    }
+    .dish-description {
+        margin-top: 8px;
+        color: #666;
+    }
+    /* Search form styles */
+    .search-form {
+        margin-bottom: 30px;
+    }
+    .search-input {
+        padding: 8px 12px;
+        font-size: 16px;
+        width: 300px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    .search-button {
+        padding: 8px 16px;
+        font-size: 16px;
+        background-color: #007BFF;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .search-button:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<div>
+    <img src="{% static 'img/Rectangle 43.png' %}" alt="" style=" width: 100%; position: relative;">
+</div>
+<img src="{% static 'img/Rectangle 2 (1).png' %}" alt="" style="width: 1335px; position: absolute; bottom: 130px;">
+<div class="text">
+    <div>
+        <p>I'm lovin' it!</p>
+        <h1>McDonald’s East London</h1>
+        <div style="display: flex; gap: 10px;">
+            <p style="border: 1px solid rgb(26, 24, 24); width: 200px; height: 20px; text-align: center; border-radius: 10px;">
+                Minimum Order: 12 GBP
+            </p>
+            <p style="border: 1px solid rgb(26, 24, 24); width: 200px; height: 20px; text-align: center; border-radius: 10px;">
+                Minimum Order: 12 GBP
+            </p>
+        </div>
+    </div>
+
+    <div>
+        <img src="{% static 'img/Rectangle 44.png' %}" alt="">
+    </div>
+</div>
+
+<h1 style="margin-bottom: 40px;">Меню по категориям</h1>
+
+<form method="get" action="{% url 'browse_menu' %}" class="search-form">
+    <input type="text" name="q" placeholder="Поиск блюда..." value="{{ query }}" class="search-input" />
+    <button type="submit" class="search-button">Поиск</button>
+</form>
+
+{% for category in categories %}
+<div class="category-section">
+  <h2 class="category-title">{{ category.name }}</h2>
+  <ul class="dish-list">
+    {% for dish in category.filtered_dishes %}
+    <li class="dish-item">
+      {% if dish.image %}
+      <img src="{{ dish.image.url }}" alt="{{ dish.name }}" class="dish-image">
+      {% endif %}
+      <div class="dish-info">
+        <a href="{% url 'dish_detail' dish.id %}" class="dish-name">{{ dish.name }}</a>
+        <div class="dish-price">{{ dish.price }}₸</div>
+        {% if dish.description %}
+        <p class="dish-description">{{ dish.description }}</p>
+        {% endif %}
+      </div>
+    </li>
+    {% empty %}
+    <li>Нет блюд в этой категории.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+
+{% endblock %}

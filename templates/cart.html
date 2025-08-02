@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block title %}Корзина{% endblock title %}
+{% block content %}
+{% load static %}
+
+<style>
+  table.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    margin-bottom: 20px;
+  }
+  table.cart-table th, table.cart-table td {
+    border: 1px solid #ddd;
+    padding: 12px 15px;
+    text-align: center;
+  }
+  table.cart-table th {
+    background-color: #f4f4f4;
+    font-weight: 600;
+  }
+  table.cart-table tr:nth-child(even) {
+    background-color: #fafafa;
+  }
+  button.delete-btn {
+    background-color: #dc3545;
+    border: none;
+    padding: 8px 12px;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  button.delete-btn:hover {
+    background-color: #c82333;
+  }
+  a.checkout-link {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+  }
+  a.checkout-link:hover {
+    background-color: #218838;
+  }
+  h3 {
+    font-family: Arial, sans-serif;
+  }
+  p.empty-cart {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+  }
+  .orders-list {
+    font-family: Arial, sans-serif;
+    margin-top: 40px;
+  }
+  .orders-list li {
+    margin-bottom: 30px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fafafa;
+  }
+  .orders-list strong {
+    color: #2c3e50;
+  }
+  .orders-list ul {
+    margin-top: 10px;
+    padding-left: 20px;
+  }
+</style>
+
+<h2>Ваша корзина</h2>
+
+{% if cart_with_subtotals %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Блюдо</th>
+                <th>Количество</th>
+                <th>Цена</th>
+                <th>Итого</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item_data in cart_with_subtotals %}
+            <tr>
+                <td>{{ item_data.item.dish.name }}</td>
+                <td>{{ item_data.item.quantity }}</td>
+                <td>{{ item_data.item.dish.price }} ₽</td>
+                <td>{{ item_data.subtotal }} ₽</td>
+                <td>
+                    <form action="{% url 'remove_from_cart' item_data.item.dish.id %}" method="post" style="margin:0;">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Общая стоимость: {{ total }} ₽</h3>
+    <a href="{% url 'checkout_view' %}" class="checkout-link">Перейти к оформлению заказа</a> <br><br>
+{% else %}
+    <p class="empty-cart">Ваша корзина пуста.</p>
+{% endif %}
+
+<h2>Ваши заказы</h2>
+
+{% if user_orders %}
+    <ul class="orders-list">
+        {% for order in user_orders %}
+            <li>
+                <strong>Заказ №{{ order.id }}</strong> — {{ order.created_at|date:"d.m.Y H:i" }}<br>
+                <span><strong>Адрес:</strong> {{ order.address }}</span><br>
+                <span><strong>Телефон:</strong> {{ order.phone }}</span><br>
+                <span><strong>Время доставки:</strong> {{ order.delivery_time|date:"d.m.Y H:i" }}</span><br>
+                <strong>Состав заказа:</strong>
+                <ul>
+                    {% for item in order.items.all %}
+                    <li>{{ item.dish.name }} — {{ item.quantity }} шт. — {{ item.price }} ₽</li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Вы ещё не делали заказов.</p>
+{% endif %}
+
+{% endblock content %}

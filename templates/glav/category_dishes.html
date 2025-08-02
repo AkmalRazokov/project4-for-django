@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Блюда категории {{ category.name }}{% endblock title %}
+{% block content %}
+{% load static %}
+<style>
+  .text {
+        width: 1300px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+
+        position: absolute;
+        bottom: 150px;
+        color: rgb(44, 42, 42);
+
+    }
+</style>
+
+<div>
+    <img src="{% static 'img/Rectangle 43.png' %}" alt="" style=" width: 100%; position: relative;">
+</div>
+<img src="{% static 'img/Rectangle 2 (1).png' %}" alt="" style="width: 1335px; position: absolute; bottom: 130px;">
+<div class="text">
+    <div>
+        <p>I'm lovin' it!</p>
+        <h1>McDonald’s East London</h1>
+        <div style="display: flex; gap: 10px;">
+            <p
+                style="border: 1px solid rgb(26, 24, 24); width: 200px; height: 20px; text-align: center; border-radius: 10px;">
+                Minimum
+                Order: 12 GBP</p>
+            <p
+                style="border: 1px solid rgb(26, 24, 24); width: 200px; height: 20px; text-align: center; border-radius: 10px;">
+                Minimum
+                Order: 12 GBP</p>
+        </div>
+    </div>
+
+    <div>
+        <img src="{% static 'img/Rectangle 44.png' %}" alt="">
+    </div>
+</div>
+
+<h1>Блюда категории: {{ category.name }}</h1>
+
+{% if dishes %}
+  <ul>
+  {% for dish in dishes %}
+  <a href="{% url 'dish_detail' dish.id %}">
+    <li>
+      <h3>{{ dish.name }} — {{ dish.price }} ₽</h3>
+      {% if dish.image %}
+        <img src="{{ dish.image.url }}" alt="{{ dish.name }}" style="width: 150px; height: 150px;">
+      {% endif %}
+      <p>{{ dish.description }}</p>
+    </li>
+    </a> <hr>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>В этой категории нет доступных блюд.</p>
+  {% endif %}
+  
+  <button> <a href="{% url 'home' %}">Назад к меню</a></button> <br><br>
+  {% endblock content %}

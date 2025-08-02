@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <title>{% block title %}Food App{% endblock %}</title>
+  <style>
+    .navbar {
+      background-color: #333;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 30px;
+    }
+
+    .navbar-left,
+    .navbar-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      padding: 14px 20px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .navbar a:hover {
+      background-color: #575757;
+    }
+
+    .main2{
+      width: 1320px;
+      display: flex;
+      margin: auto;
+      background-color: #d3c4c4af;
+      justify-content: space-around;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <div class="navbar-right">
+      <a href="{% url 'profile_detail' %}">Profile</a>
+    </div>
+    <div class="navbar-left">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'browse_menu' %}">Browse Menu</a>
+      <a href="{% url 'restaurant_list' %}">Restaurants</a>
+      <a href="{% url 'cart' %}">🛒 Корзина</a>
+    </div>
+  </div>
+
+
+  <div class="content">
+    {% block content %}
+    {% endblock %}
+  </div>
+
+  <div class="footer">
+    <div class="main2">
+      <div>
+        <h1>Order</h1>
+        <img src="{% static 'img/Group (5).png' %}" alt="">
+        <p>Company # 490039-445, Registered with House of companies.</p>
+      </div>
+      <div>
+        <h2>Legal Pages</h2>
+        <a href="#">Terms and conditions</a><br>
+        <a href="#">Privacy</a><br>
+        <a href="#">Cookies</a><br>
+        <a href="#">Modern Slavery Statement</a><br>
+      </div>
+      <div>
+        <h2>Important Links</h2>
+        <a href="#">Get help </a><br>
+         <a href="#">Add your restaurant </a> <br>
+         <a href="#">Sign up to deliver </a> <br>
+         <a href="#">Create a business account</a> <br>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

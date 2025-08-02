@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Мои заказы{% endblock title %}
+{% block content %}
+
+<h2>Мои заказы</h2>
+
+{% if orders %}
+    {% for order in orders %}
+        <div class="order-item" style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px;">
+            <h3>Заказ #{{ order.id }}</h3>
+            <p><strong>Дата заказа:</strong> {{ order.created_at }}</p>
+            <p><strong>Адрес доставки:</strong> {{ order.address }}</p>
+            <p><strong>Статус:</strong> {{ order.status }}</p>
+            
+            <h4>Детали заказа:</h4>
+            <ul>
+                {% for item in order.orderitem_set.all %}
+                    <li>{{ item.dish.name }} - {{ item.quantity }} шт. - {{ item.price }} ₽ за шт.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>У вас пока нет заказов.</p>
+{% endif %}
+
+{% endblock content %}

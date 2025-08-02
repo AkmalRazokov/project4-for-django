@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Профиль пользователя</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #4f5856, #a03b59);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-container {
+      background: rgba(150, 147, 147, 0.849);
+      backdrop-filter: blur(8px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 600px;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      color: #222;
+    }
+
+    .profile-image {
+      display: block;
+      margin: 0 auto 20px auto;
+      border-radius: 50%;
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      border: 5px solid #4caf50;
+    }
+
+    .no-image {
+      text-align: center;
+      font-style: italic;
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    .profile-info {
+      font-size: 17px;
+      color: #141414;
+      line-height: 1.7;
+      padding: 0 10px;
+    }
+
+
+    .ss:hover{
+        color: red;
+    }
+
+    .profile-info p {
+      margin: 12px 0;
+    }
+
+    .profile-info strong {
+      display: inline-block;
+      width: 140px;
+      color: #111;
+    }
+
+    .actions {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .actions a {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(to right, #4caf50, #81c784);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .actions a:hover {
+      background: linear-gradient(to right, #388e3c, #66bb6a);
+      box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-container">
+    <a href="{% url 'home' %}" class="home-link" style="width: 200px; border: 1px solid white; background-color: white;  color: black;">home</a>
+
+    <h2>Профиль пользователя</h2>
+
+    {% if profile.image %}
+      <img src="{{ profile.image.url }}" alt="Фото профиля" class="profile-image" />
+    {% else %}
+      <p class="no-image">Фото профиля отсутствует</p>
+    {% endif %}
+
+    <div class="profile-info">
+      <p><strong class="ss">Email:</strong> {{ profile.user.email }}</p> <hr>
+      <p><strong class="ss">Телефон:</strong> {{ profile.phone }}</p> <hr>
+      <p><strong class="ss">Возраст:</strong> {{ profile.age }}</p><hr>
+      <p><strong class="ss">Дата рождения:</strong> {{ profile.birth_date|default:"Не указана" }}</p><hr>
+      <p><strong class="ss">Пол:</strong>
+        {% if profile.gender == "M" %}
+          Мужской
+        {% elif profile.gender == "F" %}
+          Женский
+        {% else %}
+          Не указан
+        {% endif %}
+      </p> <hr>
+    </div>
+
+    <div class="actions">
+    <a href="{% url 'reset_password' %}">Забыли пароль</a>
+    <a href="{% url 'change_password' %}">Изменить пароль</a>
+    <a href="{% url 'logout' %}">Выйти</a>
+</div>
+
+
+    <div class="actions">
+      <a href="{% url 'profile_edit' %}">Редактировать</a>
+    </div>
+  </div>
+
+
+
+</body>
+</html>
+
+

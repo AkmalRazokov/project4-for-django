@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% block title %}Главная{% endblock title %}
+{% block content %}
+{% load static %}
+
+<style>
+    .category {
+        width: 100%;
+        height: 300px;
+        align-items: center;
+        text-align: center;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        color: rgb(20, 44, 32);
+    }
+
+    .box {
+        margin-top: 50px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        text-align: center;
+        align-items: center;
+        align-content: center;
+    }
+
+    .im {
+        width: 300px;
+        position: absolute;
+        left: 700px;
+        bottom: 30px;
+    }
+
+    .im2 {
+        width: 700px;
+        position: absolute;
+        bottom: 30px;
+        left: 200px;
+    }
+
+    .im3 {
+        position: absolute;
+        bottom: 20px;
+        left: 900px;
+    }
+
+    .s {
+        color: yellow;
+    }
+
+    .blok p {
+        color: rgb(129, 126, 126);
+    }
+
+    .blok h1 {
+        font-size: 60px;
+    }
+
+    .main {
+        display: flex;
+        justify-content: space-between;
+        text-align: center;
+        align-items: center;
+    }
+
+    .img1 {
+        width: 800px;
+        height: 518px;
+    }
+
+    /* Новая стилизация для инструкции */
+    .order-steps {
+        background-color: #f9f9f9;
+        border-left: 6px solid #4CAF50;
+        padding: 25px 30px;
+        margin: 60px auto;
+        max-width: 800px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        color: #333;
+    }
+    .order-steps h2 {
+        color: #4CAF50;
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+    .order-steps ol {
+        padding-left: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+    .order-steps li {
+        margin-bottom: 14px;
+    }
+</style>
+
+<body>
+
+    <div class="main">
+        <div class="blok">
+            <p>
+                Order Restaurant food, takeaway and groceries.
+            </p>
+            <h1>
+                Feast Your Senses, <br>
+                <span class="s">Fast and Fresh</span>
+            </h1>
+
+            <p>Enter a postcode to see what we deliver</p>
+        </div>
+        <div class="img">
+            <img src="{% static 'img/image 1.png' %}" alt="" class="img1">
+        </div>
+    </div>
+    <img src="{% static 'img/Untitled-2 1.png' %}" alt="" class="im">
+    <img src="{% static 'img/Untitled-1 1.png' %}" alt="" class="im2">
+
+    <div class="im3">
+        <img src="{% static 'img/notification 1 (2).png' %}" alt="" style="width: 350; margin-bottom: 20px;"><br>
+        <img src="{% static 'img/notification 1 (1).png' %}" alt=""
+             style="width: 350; margin-left: 40px; margin-bottom: 30px;"> <br>
+        <img src="{% static 'img/notification 1.png' %}" alt="" style="width: 350;">
+    </div>
+
+    <h2>Категории блюд</h2>
+    <div class="category">
+        {% for category in categories %}
+        <div class="category-item">
+            {% if category.image %}
+            <div>
+                <a href="{% url 'category_dishes' category.id %}">
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}" style="width: 200px; height: 200px;">
+                    <h3>{{ category.name }}</h3>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+
+    <h2>Категории ресторанов</h2>
+    <div class="category">
+        {% for cat in popular_categories %}
+        <div class="category-item">
+            <a href="{% url 'popular_category_restaurants' cat.id %}">
+                {% if cat.image %}
+                <img src="{{ cat.image.url }}" alt="{{ cat.name }}" style="width:200px; height:200px;">
+                {% endif %}
+                <h3>{{ cat.name }}</h3>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="box">
+        <img src="{% static 'img/friends-laughing-using-mobiles 2 (1).png' %}" alt="">
+        <div>
+            <h1 style="color: green;">ORDERING IS MORE</h1>
+            <H3 style="color: blueviolet;">Download the Order.uk app for faster ordering</H3>
+            <img src="{% static 'img/Group (5).png' %}" alt="">
+        </div>
+    </div>
+
+    <div style="width: 1300px; display: flex; justify-content: space-around; margin: 50px auto;">
+        <img src="{% static 'img/Group 8 (1).png' %}" alt="" style="width: 600px; height: 300px;">
+        <img src="{% static 'img/Group 8.png' %}" alt="" style="width: 600px; height: 300px;">
+    </div>
+
+    <!-- Добавляем пошаговую инструкцию -->
+    <div class="order-steps">
+        <h2>Как оформить заказ</h2>
+        <ol>
+            <li>Выберите понравившиеся блюда и добавьте их в корзину.</li>
+            <li>Перейдите в корзину и проверьте выбранные позиции.</li>
+            <li>Нажмите кнопку «Перейти к оформлению заказа».</li>
+            <li>Заполните контактные данные и выберите время доставки.</li>
+            <li>Выберите способ оплаты и подтвердите заказ.</li>
+            <li>Дождитесь подтверждения и приятного аппетита!</li>
+        </ol>
+    </div>
+
+</body>
+{% endblock content %}
